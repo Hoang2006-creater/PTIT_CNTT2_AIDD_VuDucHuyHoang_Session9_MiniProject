@@ -1,3 +1,4 @@
+const { readData } = require('./store');
 const { daysBetween } = require('./dates');
 
 function normalizeCode(raw) {
@@ -61,6 +62,15 @@ function formatBookLine(book, loans) {
   return `${book.code} | ${book.name} | ${book.author} | còn ${available}/${book.copies}`;
 }
 
+function listBooks() {
+  const books = readData('books');
+  const loans = readData('loans');
+  return {
+    code: 0,
+    lines: books.map(book => formatBookLine(book, loans)),
+  };
+}
+
 module.exports = {
   normalizeCode,
   stripAccents,
@@ -72,4 +82,5 @@ module.exports = {
   hasOverdueLoan,
   nextLoanCode,
   formatBookLine,
+  listBooks,
 };
